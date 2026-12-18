@@ -41,7 +41,12 @@ export async function checkWorkflows(page, home) {
   await page.keyboard.press('ArrowDown');
   await panel.locator('[data-stage=review] [data-task=task-offline]').waitFor();
   await page.setViewportSize({width:1440,height:960});
-  await task.dragTo(panel.locator('[data-stage=todo]'));
+  // Start in the card's text, away from the native stage select.
+  await task.locator('.tool-muted').dragTo(panel.locator('[data-stage=todo]'), {
+    targetPosition: { x: 16, y: 16 },
+    steps: 12,
+  });
+  await panel.locator('[data-stage=todo] [data-task=task-offline]').waitFor();
   await page.reload();
   await panel.locator('[data-stage=todo] [data-task=task-offline]').waitFor();
   await panel.getByRole('link',{name:'Calendar',exact:true}).click();
