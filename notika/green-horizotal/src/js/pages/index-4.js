@@ -4,7 +4,6 @@
  */
 
 import { NotikaApp } from '../main.js'
-import { NotikaCharts } from '../modules/charts.js'
 import Chart from 'chart.js/auto'
 
 class AdvancedEcommerceDashboard extends NotikaApp {
@@ -52,6 +51,9 @@ class AdvancedEcommerceDashboard extends NotikaApp {
    * Initialize all dashboard components
    */
   initDashboard() {
+    // Disable the forecast export until its chart has mounted.
+    const generate = document.querySelector('.recent-post-items:has(#inventoryForecastChart) button')
+    if (generate) generate.disabled = true
     // Wait for DOM to be fully ready
     setTimeout(() => {
       // Initialize main sales chart
@@ -326,6 +328,44 @@ class AdvancedEcommerceDashboard extends NotikaApp {
             }
           }
         }
+      }
+    })
+
+    // Generate the reorder document from the same series the user sees,
+    // including the latest forecast after refreshing the chart.
+    const generate = canvas.closest('.recent-post-items').querySelector('button')
+    generate.disabled = false
+    generate.addEventListener('click', () => {
+      const { labels, datasets } = this.charts.inventoryForecast.data
+      const [demand, stock] = datasets.map(series => series.data)
+      const rows = labels.map((day, i) => [day, demand[i], stock[i], Math.max(0, demand[i] - stock[i])])
+      rows.unshift(['Day', 'Demand', 'Stock', 'Units to order'])
+      const data = rows.map(row => row.join(',')).join('\r\n')
+      const file = new Blob([data], { type: 'text/csv;charset=utf-8' })
+      const link = document.createElement('a')
+      link.href = URL.createObjectURL(file)
+      link.download = 'purchase-order.csv'
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(link.href), 2000)
+    })
+
+    const activity = document.querySelectorAll('.recent-post-signle > a[href="#"]')
+    activity.forEach(link => {
+      const name = link.querySelector('h2')?.textContent.trim()
+      if (name) {
+        const recipient = name.toLowerCase().replace(/\s+/g, '.') + '@example.test'
+        const subject = link.querySelector('p').textContent.split('•')[0].trim()
+        link.href = 'compose-email.html?' + new URLSearchParams({ recipient, subject })
+      } else {
+        link.addEventListener('click', event => {
+          event.preventDefault()
+          const feed = link.closest('.recent-post-items')
+          const expanded = link.getAttribute('aria-expanded') === 'true'
+          link.setAttribute('aria-expanded', String(!expanded))
+          feed.style.maxHeight = expanded ? '' : 'none'
+          const lines = [...feed.querySelectorAll('.recent-post-it-ctn')].map(entry => entry.innerText)
+          window.alert(lines.join('\n\n'))
+        })
       }
     })
 

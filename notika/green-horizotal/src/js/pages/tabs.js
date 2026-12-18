@@ -152,7 +152,7 @@ class NotikaTabs extends NotikaApp {
                         styleSheets[i].deleteRule(j)
                     }
                 }
-            } catch (e) {
+            } catch {
                 continue
             }
         }

@@ -255,3 +255,11 @@
     }
   }
 }
+
+#inventory {
+  scroll-margin-top: 6rem;
+  .form-control, .form-select {
+    flex: 1 1 8rem;
+    min-width: 0;
+  }
+}

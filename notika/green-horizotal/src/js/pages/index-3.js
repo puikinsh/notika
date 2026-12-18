@@ -97,6 +97,7 @@ class SocialMediaDashboardPage extends NotikaApp {
           plugins: {
             legend: {
               position: 'top',
+              onClick: (_, item) => this.togglePlatform(item.text),
               labels: {
                 usePointStyle: true,
                 padding: 20
@@ -152,32 +153,33 @@ class SocialMediaDashboardPage extends NotikaApp {
     }
   }
 
-  async initPlatformPerformance() {
-    // Platform performance tracking
-    const platformElements = document.querySelectorAll('.platform-item')
-    if (platformElements.length > 0) {
-      console.log('📱 Initializing platform performance tracking...')
+  initPlatformPerformance() {
+    this.platformButtons = document.querySelectorAll('[data-platform]')
+    this.platformButtons.forEach(button => {
+      button.addEventListener('click', () => this.togglePlatform(button.dataset.platform))
+    })
+    this.togglePlatform(null)
+  }
 
-      // Add interactive hover effects for platform cards
-      platformElements.forEach(element => {
-        element.addEventListener('mouseenter', function() {
-          this.style.transform = 'translateY(-2px)'
-          this.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)'
-          this.style.transition = 'all 0.3s ease'
-        })
-
-        element.addEventListener('mouseleave', function() {
-          this.style.transform = 'translateY(0)'
-          this.style.boxShadow = ''
-        })
-
-        element.addEventListener('click', function() {
-          const platform = this.querySelector('.fw-bold').textContent
-          console.log(`Viewing detailed analytics for ${platform}`)
-          // Here you could open a detailed view or modal
-        })
-      })
-    }
+  togglePlatform(platform) {
+    const chart = this.engagementChart
+    if (!chart) return
+    this.selectedPlatform = this.selectedPlatform === platform ? null : platform
+    let total = 0
+    chart.data.datasets.forEach((dataset, index) => {
+      const visible = !this.selectedPlatform || dataset.label === this.selectedPlatform
+      chart.setDatasetVisibility(index, visible)
+      if (visible) total += dataset.data.reduce((sum, value) => sum + value, 0)
+    })
+    chart.update('none')
+    this.platformButtons.forEach(button => {
+      const selected = this.selectedPlatform === button.dataset.platform
+      button.setAttribute('aria-pressed', String(selected))
+      button.closest('.platform-item').classList.toggle('border-primary', selected)
+    })
+    const summary = document.getElementById('platform-summary')
+    summary.textContent = (this.selectedPlatform || 'All platforms') + ' · ' +
+      total.toLocaleString('en-US') + ' engagements in 7 weeks'
   }
 
   async initPostPerformanceTracking() {
@@ -309,9 +311,6 @@ class SocialMediaDashboardPage extends NotikaApp {
     // Simulate real-time data updates
     this.startMetricsUpdates()
 
-    // Platform switching functionality
-    this.initPlatformSwitching()
-
     window.addEventListener('beforeunload', () => this.destroy())
   }
 
@@ -342,60 +341,6 @@ class SocialMediaDashboardPage extends NotikaApp {
         }
       })
     }, 30000) // Update every 30 seconds
-  }
-
-  initPlatformSwitching() {
-    // Add platform switching functionality
-    const platformCards = document.querySelectorAll('.platform-item')
-    let selectedPlatform = 'all'
-
-    platformCards.forEach(card => {
-      card.addEventListener('click', function() {
-        // Remove active state from all cards
-        platformCards.forEach(c => c.classList.remove('border-primary'))
-
-        // Add active state to clicked card
-        this.classList.add('border-primary')
-
-        const platform = this.querySelector('.fw-bold').textContent.toLowerCase()
-        selectedPlatform = platform
-
-        console.log(`Switched to ${platform} analytics view`)
-
-        // Here you could filter the engagement chart data
-        this.updateEngagementChart(platform)
-      })
-    })
-  }
-
-  updateEngagementChart(platform) {
-    // Update engagement chart based on selected platform
-    console.log(`Updating engagement chart for ${platform}`)
-
-    if (this.engagementChart && platform !== 'all') {
-      // Hide all datasets first
-      this.engagementChart.data.datasets.forEach((dataset, index) => {
-        dataset.hidden = !dataset.label.toLowerCase().includes(platform)
-      })
-
-      // Update the chart
-      this.engagementChart.update('active')
-
-      // Visual feedback
-      const chartContainer = document.getElementById('engagement-chart')
-      if (chartContainer) {
-        chartContainer.style.opacity = '0.7'
-        setTimeout(() => {
-          chartContainer.style.opacity = '1'
-        }, 300)
-      }
-    } else if (this.engagementChart && platform === 'all') {
-      // Show all datasets
-      this.engagementChart.data.datasets.forEach(dataset => {
-        dataset.hidden = false
-      })
-      this.engagementChart.update('active')
-    }
   }
 
   // Additional helper methods for social media analytics

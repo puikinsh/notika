@@ -2,6 +2,17 @@
 
 All notable changes to the Notika admin dashboard template.
 
+## [3.1.0] - 2026-12-18
+
+- Add Replenishment plan to the existing menu, linked to local sample records.
+- Expand the page builder to 33 components, editable project files, 24 blocks and interactive HTML downloads.
+- Connect board deadlines, reminders, inbox drafts, bulk archive, team chat, notifications and invoice previews.
+- Add the **Inventory watch** report with filters, CSV export and an offline analyst that links to the underlying records.
+- Search inventory and sort the matching products.
+- Add a [dashboard builder and page templates](DASHBOARD.md) inside Notika. Reorder and hide existing sections, save layouts locally and export reusable HTML.
+- Add dark mode, Spanish and Arabic display preferences, responsive table actions and browser regression coverage.
+- Refresh dependencies and document the static and source editions separately.
+
 ## [3.0.1] - 2026-11-16
 
 A dependency refresh and maintenance release. Bootstrap moves to 5.3.9 and every

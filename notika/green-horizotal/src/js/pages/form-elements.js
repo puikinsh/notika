@@ -4,7 +4,6 @@
 
 import { NotikaApp } from '../main.js'
 import { NotikaUI } from '../modules/ui.js'
-import { Toast } from 'bootstrap'
 
 class FormElementsPage extends NotikaApp {
   constructor() {
@@ -29,6 +28,15 @@ class FormElementsPage extends NotikaApp {
     this.initializeSelectElements()
     this.initializeCheckboxRadio()
     this.initializeTextareas()
+    const darkMode = document.getElementById('darkMode')
+    if (darkMode && window.legacyPreferences) {
+      const reflect = () => { darkMode.checked = window.legacyPreferences.theme === 'dark' }
+      reflect()
+      window.addEventListener('legacychange', reflect)
+      darkMode.addEventListener('change', () => {
+        window.legacyPreferences.setMode(darkMode.checked ? 'dark' : 'light')
+      })
+    }
     console.log('✅ All form features initialized')
   }
 

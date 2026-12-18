@@ -1,5 +1,4 @@
 import { NotikaApp } from '../main.js'
-import { NotikaUI } from '../modules/ui.js'
 
 class ButtonsPage extends NotikaApp {
     constructor() {

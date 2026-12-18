@@ -321,3 +321,87 @@
     /* Switch to mobile logo on small screens */
     /* Logo is handled by responsive img tags in HTML - no CSS overrides needed */
 }
+
+/* Shared store controls and user-selected dashboard accent. */
+.notika-header .notika-badge[hidden] {
+    display: none;
+}
+
+.notika-header .notika-dropdown-item[data-notice] {
+    white-space: normal;
+    border-inline-start: 3px solid var(--native-accent, #027a5a);
+}
+
+.notika-header .notika-dropdown-item.notice-read {
+    border-inline-start-color: transparent;
+}
+
+.notika-header .notice-read h6 {
+    font-weight: normal;
+}
+
+.notika-header .notika-dropdown-header,
+[data-native-accent] [href="index.html?tool=projects"].btn {
+    background: var(--native-accent, #027a5a);
+    color: var(--native-ink, white);
+    border-color: var(--native-accent, #027a5a);
+}
+
+.notika-header .search-dropdown .notika-dropdown-body {
+    max-height: min(45vh, 300px);
+}
+
+#inventory .table th,
+#inventory .table td {
+    padding-inline: 5px;
+    font-size: 13px;
+    white-space: normal;
+}
+
+@media (max-width: 576px) {
+    .notika-header .notika-dropdown {
+        position: fixed !important;
+        inset: 64px 10px auto !important;
+        min-width: 0 !important;
+        max-width: none;
+        max-height: calc(100dvh - 76px);
+        overflow-y: auto;
+        transform: none !important;
+    }
+}
+
+/* Let the toolbar use the free width beside the mobile logo. */
+@media (max-width: 767.98px) {
+    .notika-header .row > :first-child {
+        width: auto;
+    }
+
+    .notika-header .row > :last-child {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .notika-header .notika-nav {
+        overflow: visible;
+        gap: clamp(2px, 1.4vw, 8px) !important;
+    }
+
+    .notika-header .notika-nav-link {
+        width: clamp(36px, 11vw, 42px);
+        height: 42px;
+    }
+}
+
+.notika-navbar .store-tools-menu {
+    max-height: min(65vh, 30rem);
+    overflow-y: auto;
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    html[data-legacy-theme] .notika-navbar .navbar-nav .nav-link {
+        padding-inline: .45rem;
+        gap: .3rem;
+        font-size: .8125rem;
+    }
+}

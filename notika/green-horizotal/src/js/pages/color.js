@@ -1,6 +1,5 @@
 import * as bootstrap from 'bootstrap'
 import { NotikaApp } from '../main.js'
-import { NotikaUI } from '../modules/ui.js'
 
 class ColorPage extends NotikaApp {
     constructor() {
@@ -14,7 +13,7 @@ class ColorPage extends NotikaApp {
         const colorCards = document.querySelectorAll('.color-single')
 
         colorCards.forEach(card => {
-            card.addEventListener('click', (e) => {
+            card.addEventListener('click', () => {
                 const colorValue = card.querySelector('p').textContent
                 const colorClass = card.querySelector('span').textContent
 
