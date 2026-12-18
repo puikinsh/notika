@@ -3,12 +3,12 @@ import globals from 'globals';
 
 export default [
   {
-    ignores: ['dist/**', 'node_modules/**', '**/*.min.js', 'documentation/**'],
+    ignores: ['dist/**', 'browser-tests/**', 'node_modules/**', '**/*.min.js', 'documentation/**'],
   },
   js.configs.recommended,
   {
     // Browser source.
-    files: ['notika/**/*.js'],
+    files: ['notika/**/*.{js,mjs}'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

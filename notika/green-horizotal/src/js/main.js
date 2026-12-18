@@ -173,6 +173,8 @@ import '../../css/mobile-menu.css'
 import '../css/modern.scss'
 
 // Import ALL JavaScript through Vite bundling
+import { chatHistory } from './records.js'
+import { watchState, saveState } from './modules/store-navigation.js'
 import * as bootstrap from 'bootstrap'
 import { loadChart, loadLeaflet, loadAOS } from './modules/lazy.js'
 
@@ -286,13 +288,14 @@ class NotikaApp {
       recentItemsChart.appendChild(canvas)
       
       const ctx = canvas.getContext('2d')
-      new Chart(ctx, {
+      const chart = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: ['Galaxy', 'Huawei', 'HTC', 'Samsung', 'LG'],
+          labels: [],
           datasets: [{
-            data: [921, 240, 400, 870, 790],
-            backgroundColor: ['#00c292', '#03a9f3', '#ffc107', '#e91e63', '#9c27b0'],
+            label: 'Price in USD',
+            data: [],
+            backgroundColor: '#008765',
             borderWidth: 0
           }]
         },
@@ -306,6 +309,9 @@ class NotikaApp {
           }
         }
       })
+      canvas.setAttribute('aria-hidden', 'true')
+      const { initInventory } = await import('./modules/inventory.js')
+      initInventory(chart)
     }
     
     // Initialize sparkline charts from original data
@@ -464,8 +470,12 @@ class NotikaApp {
 
     if (!todoList || !todoInput || !todoSubmit) return
 
+    const storageKey = 'notika.dashboard.todos.v1'
+    const note = document.getElementById('todo-storage')
+    const defaults = ['Review quarterly reports', 'Update user documentation', 'Test new features']
+      .map((text, id) => ({ id, text, completed: false }))
     let todos = []
-    let todoId = 1
+    let todoId = 3
 
     const updateTodoCount = () => {
       const activeTodos = todos.filter(todo => !todo.completed).length
@@ -484,6 +494,15 @@ class NotikaApp {
       }
     }
 
+    const saveTodos = () => {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(todos))
+        if (note) note.textContent = 'Saved in this browser'
+      } catch {
+        if (note) note.textContent = 'Changes last only until reload'
+      }
+    }
+
     const renderTodos = () => {
       todoList.innerHTML = ''
       todos.forEach(todo => {
@@ -493,18 +512,31 @@ class NotikaApp {
           <div class="form-check me-2">
             <input class="form-check-input" type="checkbox" ${todo.completed ? 'checked' : ''} data-id="${todo.id}" id="todo-${todo.id}">
           </div>
-          <span class="flex-grow-1 small ${todo.completed ? 'text-decoration-line-through' : ''}">${todo.text}</span>
-          <button class="btn btn-sm btn-outline-danger border-0 todo-delete" data-id="${todo.id}" title="Delete todo">
+          <label for="todo-${todo.id}" class="flex-grow-1 small text-break ${todo.completed ? 'text-decoration-line-through' : ''}"></label>
+          <button type="button" class="btn btn-sm btn-outline-danger border-0 todo-delete" data-id="${todo.id}" title="Delete todo">
             <i class="fa-solid fa-trash-can"></i>
           </button>
         `
+        if (todo.id >= 3) li.querySelector('label').translate = false
+        li.querySelector('label').textContent = todo.text
+        li.querySelector('button').setAttribute('aria-label', 'Delete ' + todo.text)
+        if (todo.id >= 3 && todo.text.length <= 160) {
+          const edit = document.createElement('a')
+          edit.href = 'index.html?tool=projects&project=project-website&task=task-native-' + todo.id
+          edit.className = 'btn btn-sm btn-outline-secondary me-1'
+          edit.textContent = 'Edit'
+          edit.setAttribute('aria-label', 'Edit on the project board: ' + todo.text)
+          li.querySelector('button').before(edit)
+        }
         todoList.appendChild(li)
       })
       updateTodoCount()
     }
 
     const addTodo = (text) => {
+      todoId = Math.max(Date.now(), todoId)
       todos.push({ id: todoId++, text: text.trim(), completed: false })
+      saveTodos()
       renderTodos()
     }
 
@@ -528,16 +560,21 @@ class NotikaApp {
         const todo = todos.find(t => t.id === id)
         if (todo) {
           todo.completed = e.target.checked
+          saveTodos()
           renderTodos()
+          document.getElementById('todo-' + id)?.focus()
         }
       }
     })
 
     todoList.addEventListener('click', (e) => {
-      if (e.target.classList.contains('todo-delete')) {
-        const id = parseInt(e.target.dataset.id)
+      const remove = e.target.closest('.todo-delete')
+      if (remove) {
+        const id = parseInt(remove.dataset.id)
         todos = todos.filter(t => t.id !== id)
+        saveTodos()
         renderTodos()
+        todoInput.focus()
       }
     })
 
@@ -545,19 +582,31 @@ class NotikaApp {
       archiveBtn.addEventListener('click', (e) => {
         e.preventDefault()
         todos = todos.filter(t => !t.completed)
+        saveTodos()
         renderTodos()
       })
     }
 
-    // Add some default todos to populate the widget
-    addTodo('Review quarterly reports')
-    addTodo('Update user documentation')
-    addTodo('Test new features')
-    addTodo('Deploy system updates')
-    addTodo('Analyze performance metrics')
-    addTodo('Schedule team meeting')
-    addTodo('Backup database')
-    addTodo('Review security logs')
+    watchState(storageKey, saved => {
+      const source = Array.isArray(saved) && saved.every(item => typeof item?.text === 'string') ? saved : defaults
+      const used = new Set()
+      todos = source.map(item => {
+        let id = item.id
+        if (!Number.isSafeInteger(id) || id < 0 || used.has(id) || id > Number.MAX_SAFE_INTEGER / 2) {
+          while (used.has(todoId)) todoId++
+          id = todoId++
+        }
+        used.add(id)
+        todoId = Math.max(todoId, id + 1)
+        const task = { id, text: item.text, completed: item.completed === true }
+        if (typeof item.dueDate === 'string') task.dueDate = item.dueDate
+        if (item.projectTask && typeof item.projectTask === 'object' && !Array.isArray(item.projectTask)) {
+          task.projectTask = item.projectTask
+        }
+        return task
+      })
+      renderTodos()
+    })
   }
 
   initializeChat() {
@@ -567,12 +616,32 @@ class NotikaApp {
 
     if (!chatInput || !chatSendBtn || !conversationList) return
 
-    const addMessage = (message, isUser = true) => {
+    const history = chatHistory()
+    const requested = new URLSearchParams(location.search).get('chat')
+
+    const linkMessage = (bubble, id) => {
+      const body = bubble.querySelector('p')
+      if (!body) return
+      const actions = document.createElement('div')
+      actions.dataset.flowMessage = JSON.stringify({
+        kind: 'chat', threadId: 'home', messageId: id, title: body.textContent.trim(),
+      })
+      body.parentElement.after(actions)
+      if (id === requested) bubble.id = 'selected-chat-message'
+    }
+    Array.from(conversationList.children).forEach((bubble, i) => linkMessage(bubble, 'sample' + i))
+
+    const addMessage = (message, isUser = true, saved = null) => {
       const li = document.createElement('div')
       li.className = `d-flex mb-3 ${isUser ? 'justify-content-end' : ''}`
       
       const now = new Date()
-      const timeStr = `${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}`
+      const timeStr = saved?.time || now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      const id = saved?.id || crypto.randomUUID?.() || Date.now().toString(36)
+      if (!saved) {
+        history.push({ id, text: message, isUser, time: timeStr, name: isUser ? 'You' : 'Assistant' })
+        saveState('notika.chat.v1', history)
+      }
       
       if (isUser) {
         li.innerHTML = `
@@ -582,32 +651,46 @@ class NotikaApp {
               <span class="fw-medium small">You</span>
             </div>
             <div class="bg-primary text-white p-2 rounded">
-              <p class="mb-0 small">${message}</p>
+              <p class="mb-0 small text-break"></p>
             </div>
           </div>
-          <img src="/post/2.jpg" alt="You" class="rounded-circle" style="width: 35px; height: 35px; object-fit: cover;">
+          <img src="./post/2.jpg" alt="You" class="rounded-circle" style="width: 35px; height: 35px; object-fit: cover;">
         `
       } else {
         li.innerHTML = `
-          <img src="/post/1.jpg" alt="Assistant" class="rounded-circle me-2" style="width: 35px; height: 35px; object-fit: cover;">
+          <img src="./post/1.jpg" alt="Assistant" class="rounded-circle me-2" style="width: 35px; height: 35px; object-fit: cover;">
           <div class="flex-grow-1">
             <div class="d-flex align-items-baseline mb-1">
               <span class="fw-medium small me-2">Assistant</span>
               <span class="text-muted small">${timeStr}</span>
             </div>
             <div class="bg-light p-2 rounded">
-              <p class="mb-0 small">${message}</p>
+              <p class="mb-0 small text-break"></p>
             </div>
           </div>
         `
       }
       
+      li.querySelector('p').translate = false
+      li.querySelector('p').textContent = message
+      linkMessage(li, id)
       conversationList.appendChild(li)
       
       // Scroll to bottom
       const scrollContainer = document.getElementById('chat-messages')
       if (scrollContainer) {
         scrollContainer.scrollTop = scrollContainer.scrollHeight
+      }
+    }
+
+    history.forEach((entry) => addMessage(entry.text, entry.isUser, entry))
+    if (requested) {
+      const selected = conversationList.querySelector('#selected-chat-message')
+      if (selected) {
+        selected.tabIndex = -1
+        selected.classList.add('rounded', 'p-2')
+        selected.focus({ preventScroll: true })
+        selected.scrollIntoView({ block: 'center' })
       }
     }
 
@@ -1101,13 +1184,13 @@ class NotikaApp {
             )) {
               try {
                 stylesheet.deleteRule(j)
-              } catch (e) {
+              } catch {
                 // Ignore CORS errors for external stylesheets
               }
             }
           }
         }
-      } catch (e) {
+      } catch {
         // Ignore CORS errors for external stylesheets
         console.log('Skipped external stylesheet (CORS)')
       }

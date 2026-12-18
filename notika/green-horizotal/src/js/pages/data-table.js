@@ -225,7 +225,7 @@ class DataTablePage extends NotikaApp {
         </tr>
       `
     } else {
-      pageData.forEach((row, index) => {
+      pageData.forEach(row => {
         const tr = document.createElement('tr')
         tr.innerHTML = `
           <td>${row.name}</td>

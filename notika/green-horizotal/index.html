@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dashboard One | Notika - Modern Vite Template</title>
-    <meta name="description" content="Modern Notika Admin Template powered by Vite 7.1.5">
+    <meta name="description" content="Explore the Notika dashboard, compare products, track tasks and customize your store.">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/logo/notika-icon.svg">
@@ -256,7 +256,8 @@
                             <li><a class="dropdown-item" href="index-3.html">Dashboard Three</a></li>
                             <li><a class="dropdown-item" href="index-4.html">Dashboard Four</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="analytics.html">Analytics</a></li>
+                            <li><a class="dropdown-item" href="index.html?tool=customize">Dashboard builder</a></li>
+                    <li><a class="dropdown-item" href="analytics.html">Analytics</a></li>
                             <li><a class="dropdown-item" href="widgets.html">Widgets</a></li>
                         </ul>
                     </li>
@@ -395,6 +396,7 @@
                             <a class="nav-link py-1" href="index-2.html">Dashboard Two</a>
                             <a class="nav-link py-1" href="index-3.html">Dashboard Three</a>
                             <a class="nav-link py-1" href="index-4.html">Dashboard Four</a>
+                            <a class="nav-link py-1" href="index.html?tool=customize">Dashboard builder</a>
                             <a class="nav-link py-1" href="analytics.html">Analytics</a>
                             <a class="nav-link py-1" href="widgets.html">Widgets</a>
                         </div>
@@ -524,15 +526,25 @@
     </div>
     <!-- End Mobile Offcanvas Navigation -->
 
+    <main id="store-content" class="container px-0">
+    <div class="store-overview">
+    <div class="container d-flex align-items-center gap-3 justify-content-between flex-wrap my-3">
+        <h1 class="h4 mb-0">Store activity</h1>
+        <nav class="d-flex gap-2 flex-wrap" aria-label="Store tools">
+            <a class="btn btn-outline-success" href="index.html?tool=customize"><i class="fa-solid fa-table-columns me-2" aria-hidden="true"></i>Customize</a>
+            <a class="btn btn-success" href="index.html?tool=projects">Projects<i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i></a>
+        </nav>
+    </div>
+
     <!-- Start Status area -->
-    <div class="notika-status-area">
+    <div class="notika-status-area" data-widget-title="Traffic and sales">
         <div class="container">
-            <div class="row">
+            <div class="row gy-3">
                 <div class="col-lg-3 col-md-6 col-sm-6 col-12">
                     <div class="wb-traffic-inner notika-shadow sm-res-mg-t-30 tb-res-mg-t-30">
                         <div class="website-traffic-ctn">
                             <h2><span class="counter">50,000</span></h2>
-                            <p>Total Website Traffics</p>
+                            <p>Website visits</p>
                         </div>
                         <div class="sparkline-bar-stats1"></div>
                     </div>
@@ -540,7 +552,7 @@
                 <div class="col-lg-3 col-md-6 col-sm-6 col-12">
                     <div class="wb-traffic-inner notika-shadow sm-res-mg-t-30 tb-res-mg-t-30">
                         <div class="website-traffic-ctn">
-                            <h2><span class="counter">90,000</span>k</h2>
+                            <h2><span class="counter">90,000</span></h2>
                             <p>Website Impressions</p>
                         </div>
                         <div class="sparkline-bar-stats2"></div>
@@ -569,7 +581,7 @@
     </div>
     <!-- End Status area-->
     <!-- Start Sale Statistic area-->
-    <div class="sale-statistic-area">
+    <div class="sale-statistic-area" data-widget-title="Sales statistics">
         <div class="container">
             <div class="row">
                 <div class="col-lg-9 col-md-8 col-sm-7 col-12">
@@ -577,7 +589,7 @@
                         <div class="curved-inner-pro">
                             <div class="curved-ctn">
                                 <h2>Sales Statistics</h2>
-                                <p>Vestibulum purus quam scelerisque, mollis nonummy metus</p>
+                                <p>Monthly sales and revenue</p>
                             </div>
                         </div>
                         <div id="curved-line-chart" class="flot-chart-sts flot-chart"></div>
@@ -624,7 +636,7 @@
     </div>
     <!-- End Sale Statistic area-->
     <!-- Start Email Statistic area-->
-    <div class="notika-email-post-area">
+    <div class="notika-email-post-area" data-widget-title="Mail and inventory">
         <div class="container">
             <div class="row">
                 <div class="col-lg-4 col-md-6 col-sm-6 col-12">
@@ -674,80 +686,80 @@
                     <div class="recent-post-wrapper notika-shadow sm-res-mg-t-30 tb-res-ds-n dk-res-ds">
                         <div class="recent-post-ctn">
                             <div class="recent-post-title">
-                                <h2>Recent Posts</h2>
+                                <h2>Store updates</h2>
                             </div>
                         </div>
                         <div class="recent-post-items">
                             <div class="recent-post-signle rct-pt-mg-wp">
-                                <a href="#">
+                                <a href="index.html?stock=low#inventory">
                                     <div class="recent-post-flex">
                                         <div class="recent-post-img">
                                             <img src="/post/2.jpg" alt="">
                                         </div>
                                         <div class="recent-post-it-ctn">
                                             <h2>Smith</h2>
-                                            <p>Nunc quis diam diamurabitur at dolor elementum, dictum turpis vel</p>
+                                            <p>Review the low-stock list before placing a reorder.</p>
                                         </div>
                                     </div>
                                 </a>
                             </div>
                             <div class="recent-post-signle">
-                                <a href="#">
+                                <a href="index.html?tool=projects">
                                     <div class="recent-post-flex rct-pt-mg">
                                         <div class="recent-post-img">
                                             <img src="/post/1.jpg" alt="">
                                         </div>
                                         <div class="recent-post-it-ctn">
                                             <h2>John Deo</h2>
-                                            <p>Nunc quis diam diamurabitur at dolor elementum, dictum turpis vel</p>
+                                            <p>Assign the next stock check to a teammate.</p>
                                         </div>
                                     </div>
                                 </a>
                             </div>
                             <div class="recent-post-signle">
-                                <a href="#">
+                                <a href="index.html?tool=analyst">
                                     <div class="recent-post-flex rct-pt-mg">
                                         <div class="recent-post-img">
                                             <img src="/post/4.jpg" alt="">
                                         </div>
                                         <div class="recent-post-it-ctn">
                                             <h2>Malika</h2>
-                                            <p>Nunc quis diam diamurabitur at dolor elementum, dictum turpis vel</p>
+                                            <p>Compare the inventory and inspect matching products.</p>
                                         </div>
                                     </div>
                                 </a>
                             </div>
                             <div class="recent-post-signle">
-                                <a href="#">
+                                <a href="index.html?tool=calendar">
                                     <div class="recent-post-flex rct-pt-mg">
                                         <div class="recent-post-img">
                                             <img src="/post/2.jpg" alt="">
                                         </div>
                                         <div class="recent-post-it-ctn">
                                             <h2>Smith</h2>
-                                            <p>Nunc quis diam diamurabitur at dolor elementum, dictum turpis vel</p>
+                                            <p>Schedule the next supplier call.</p>
                                         </div>
                                     </div>
                                 </a>
                             </div>
                             <div class="recent-post-signle">
-                                <a href="#">
+                                <a href="inbox.html">
                                     <div class="recent-post-flex rct-pt-mg">
                                         <div class="recent-post-img">
                                             <img src="/post/1.jpg" alt="">
                                         </div>
                                         <div class="recent-post-it-ctn">
                                             <h2>John Deo</h2>
-                                            <p>Nunc quis diam diamurabitur at dolor elementum, dictum turpis vel</p>
+                                            <p>Review supplier messages in your inbox.</p>
                                         </div>
                                     </div>
                                 </a>
                             </div>
                             <div class="recent-post-signle">
-                                <a href="#">
+                                <a href="index.html?tool=report">
                                     <div class="recent-post-flex rc-ps-vw">
                                         <div class="recent-post-line rct-pt-mg">
-                                            <p>View All</p>
+                                            <p>Reports</p>
                                         </div>
                                     </div>
                                 </a>
@@ -756,20 +768,34 @@
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                    <div class="recent-items-wp notika-shadow sm-res-mg-t-30">
+                    <div class="recent-items-wp notika-shadow sm-res-mg-t-30" id="inventory">
                         <div class="rc-it-ltd">
                             <div class="recent-items-ctn">
                                 <div class="recent-items-title">
-                                    <h2>Recent Items</h2>
+                                    <h2>Inventory</h2>
                                 </div>
                             </div>
                             <div class="recent-items-inn">
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <input type="search" class="form-control form-control-sm" id="item-search" placeholder="Find by name or ID" aria-label="Search recent items">
+                                    <select class="form-select form-select-sm" id="item-sort" aria-label="Sort recent items">
+                                        <option value="recent">Newest first</option>
+                                        <option value="low">Price, low to high</option>
+                                        <option value="high">Price, high to low</option>
+                                    </select>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mt-2">
+                                    <label class="small"><input type="checkbox" class="form-check-input" id="item-low"> Low stock (&lt; 5)</label>
+                                    <a class="small" href="index.html?tool=analyst">Ask analyst</a>
+                                </div>
+                                <p class="small text-muted my-2" id="item-count" role="status"></p>
                                 <table class="table table-inner table-vmiddle">
                                     <thead>
                                         <tr>
                                             <th>ID</th>
                                             <th>Name</th>
-                                            <th style="width: 60px">Price</th>
+                                            <th>Price</th>
+                                            <th>Stock</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -777,26 +803,31 @@
                                             <td class="f-500 c-cyan">4555</td>
                                             <td>Samsung Galaxy Mega</td>
                                             <td class="f-500 c-cyan">$921</td>
+                                            <td class="fw-medium">12</td>
                                         </tr>
                                         <tr>
                                             <td class="f-500 c-cyan">4556</td>
                                             <td>Huawei Ascend P6</td>
                                             <td class="f-500 c-cyan">$240</td>
+                                            <td class="text-danger fw-bold">3</td>
                                         </tr>
                                         <tr>
                                             <td class="f-500 c-cyan">8778</td>
                                             <td>HTC One M8</td>
                                             <td class="f-500 c-cyan">$400</td>
+                                            <td class="fw-medium">8</td>
                                         </tr>
                                         <tr>
                                             <td class="f-500 c-cyan">5667</td>
                                             <td>Samsung Galaxy Alpha</td>
                                             <td class="f-500 c-cyan">$870</td>
+                                            <td class="text-danger fw-bold">2</td>
                                         </tr>
                                         <tr>
                                             <td class="f-500 c-cyan">7886</td>
                                             <td>LG G3</td>
                                             <td class="f-500 c-cyan">$790</td>
+                                            <td class="fw-medium">19</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -810,7 +841,7 @@
     </div>
     <!-- End Email Statistic area-->
     <!-- Start Realtime sts area-->
-    <div class="realtime-statistic-area">
+    <div class="realtime-statistic-area" data-widget-title="Visitors, tasks and chat">
         <div class="container">
             <div class="row">
                 <div class="col-lg-4 col-md-6 col-sm-6 col-12">
@@ -883,16 +914,18 @@
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                    <div class="add-todo-list notika-shadow mg-t-30 h-100">
+                    <div class="add-todo-list notika-shadow mg-t-30 h-100" id="store-tasks">
                         <div class="realtime-ctn">
                             <div class="realtime-title">
-                                <h2>Add Todo</h2>
+                                <h2>Tasks</h2>
+                                <a class="small" href="index.html?tool=projects">Project board</a>
                             </div>
                         </div>
                         <div class="card-box d-flex flex-column">
                             <!-- Todo Controls -->
-                            <div class="d-flex justify-content-end align-items-center mb-3">
-                                <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-archive">
+                            <div class="d-flex gap-2 justify-content-between align-items-center mb-3">
+                                <span class="small text-muted" role="status" id="todo-storage">Saved in this browser</span>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-archive" aria-label="Archive completed tasks">
                                     <i class="fa-solid fa-archive me-1"></i>Archive
                                 </button>
                             </div>
@@ -917,7 +950,7 @@
                             <!-- Add Todo Form -->
                             <div class="mt-auto pt-3 border-top">
                                 <div class="input-group">
-                                    <input type="text" id="todo-input-text" class="form-control" placeholder="Add new todo item..." aria-label="New todo">
+                                    <input type="text" id="todo-input-text" class="form-control" placeholder="Add a task" maxlength="160" aria-label="New todo">
                                     <button class="btn btn-primary" type="button" id="todo-btn-submit">
                                         <i class="fa-solid fa-plus me-1"></i>Add
                                     </button>
@@ -1058,7 +1091,7 @@
     </div>
     <!-- End Realtime sts area-->
     <!-- Start System Overview area-->
-    <div class="system-overview-area">
+    <div class="system-overview-area" data-widget-title="System overview">
         <div class="container">
             <div class="row">
                 <div class="col-lg-8 col-md-8 col-sm-12 col-12">
@@ -1272,6 +1305,8 @@
         </div>
     </div>
     <!-- End System Overview area-->
+    </div>
+    </main>
 
     <!-- Start Footer area-->
     <div class="footer-copyright-area">

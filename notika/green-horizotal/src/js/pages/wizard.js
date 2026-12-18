@@ -101,13 +101,6 @@ class WizardPage extends NotikaApp {
   }
 
   populateReview() {
-    const getVal = (selector, panelIndex) => {
-      const panel = this.panels[panelIndex]
-      if (!panel) return ''
-      const el = panel.querySelector(selector)
-      return el?.value?.trim() || ''
-    }
-
     const inputs = this.panels[0]?.querySelectorAll('input') || []
     const firstName = inputs[0]?.value?.trim() || ''
     const lastName = inputs[1]?.value?.trim() || ''

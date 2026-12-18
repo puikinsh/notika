@@ -24,6 +24,22 @@ export default defineConfig({
 
   // Plugins
   plugins: [
+    {
+      name: 'notika-page-preferences',
+      // Run before Vite resolves public URLs for the relative production build.
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html) {
+          return html
+            .replace(/<meta charset=[^>]+>/i, '$&\n    <script src="/native-ui/prefs.js"></script>')
+            .replace('</head>', `    <link rel="stylesheet" href="/native-ui/base.css">
+    <link rel="stylesheet" href="/native-ui/template.css">
+    <script src="/native-ui/labels.js" defer></script>
+    <script src="/native-ui/page.js" defer></script>
+</head>`)
+        }
+      }
+    },
     handlebars({
       partialDirectory: resolve(pagesDir, 'src/partials'),
       context: (pagePath) => {

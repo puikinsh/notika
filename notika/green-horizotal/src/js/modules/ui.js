@@ -4,7 +4,6 @@
  */
 
 import { Toast, Modal, Tooltip, Popover } from 'bootstrap'
-import dayjs from 'dayjs'
 
 export class NotikaUI {
   constructor() {

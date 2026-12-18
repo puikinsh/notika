@@ -9,6 +9,7 @@ class LoginRegisterPage extends NotikaApp {
   async init() {
     await super.init()
     this.initPanelSwitching()
+    if (location.hash === '#l-register') document.querySelector('[data-auth-switch="#l-register"]')?.click()
     this.initPasswordToggles()
     this.initFormValidation()
     console.log('Login/Register page initialized')
@@ -97,11 +98,9 @@ class LoginRegisterPage extends NotikaApp {
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => {
     window.loginRegisterPage = new LoginRegisterPage()
-    window.loginRegisterPage.init()
   })
 } else {
   window.loginRegisterPage = new LoginRegisterPage()
-  window.loginRegisterPage.init()
 }
 
 export { LoginRegisterPage }

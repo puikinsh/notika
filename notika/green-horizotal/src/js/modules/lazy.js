@@ -35,6 +35,25 @@ export function loadChart() {
   return once('chart', async () => {
     const { Chart, registerables } = await import('chart.js')
     Chart.register(...registerables)
+    // Keep canvas labels legible when the system or the saved mode changes.
+    function applyChartTheme() {
+      const dark = document.documentElement.dataset.legacyTheme === 'dark'
+      const ink = dark ? '#b9c9de' : '#55647a'
+      const line = dark ? '#36455a' : '#e3e8ef'
+      Chart.defaults.color = ink
+      Chart.defaults.borderColor = line
+      for (const chart of Object.values(Chart.instances)) {
+        const { plugins, scales } = chart.options
+        if (plugins?.legend?.labels) plugins.legend.labels.color = ink
+        for (const scale of Object.values(scales || {})) {
+          if (scale.ticks) scale.ticks.color = ink
+          if (scale.grid) scale.grid.color = line
+        }
+        chart.update('none')
+      }
+    }
+    applyChartTheme()
+    window.addEventListener('legacychange', applyChartTheme)
     return Chart
   })
 }

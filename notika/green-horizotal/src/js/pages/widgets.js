@@ -274,7 +274,7 @@ class WidgetsPage extends NotikaApp {
     const tooltipElements = document.querySelectorAll('[data-bs-toggle="tooltip"]')
 
     tooltipElements.forEach(element => {
-      element.addEventListener('mouseenter', (e) => {
+      element.addEventListener('mouseenter', () => {
         const title = element.getAttribute('title') || element.getAttribute('data-original-title')
         if (title) {
           this.showTooltip(element, title)

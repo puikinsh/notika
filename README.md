@@ -4,6 +4,14 @@
 
 Notika includes 41 ready-to-use pages covering dashboards, analytics, charts, forms, tables, email, UI components, and authentication screens. Uses a modern Vite build system with HMR, SCSS compilation, and optimized production bundles.
 
+## Try the Notika dashboard
+
+Search inventory and sort the matching products. Open **Inventory watch** in Reports and select **Ask analyst** to explore the sample data.
+
+**[Notika 3.1.0](https://github.com/puikinsh/notika/releases/tag/v3.1.0)** · [Try Replenishment plan](https://colorlib.com/polygon/notika/index.html?tool=focus) · [33 components](https://notika.colorlib.com/components/) · [Page builder](https://colorlib.com/polygon/notika/index.html?tool=templates) · [Guides](https://notika.colorlib.com/docs/)
+
+The [dashboard guide](DASHBOARD.md) covers local setup, rearranging dashboard sections, exporting HTML and running the browser tests.
+
 ## Live Preview
 
 ### Screenshots

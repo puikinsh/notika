@@ -607,11 +607,11 @@
                         <div class="recent-post-ctn">
                             <div class="recent-post-title">
                                 <h2>Engagement Analytics</h2>
-                                <p>Multi-platform engagement trends across all social media channels</p>
+                                <p id="platform-summary" role="status">Engagement by platform over seven weeks</p>
                             </div>
                         </div>
                         <div class="recent-post-items analytics-chart-container">
-                            <canvas id="engagement-chart"></canvas>
+                            <canvas id="engagement-chart" role="img" aria-label="Weekly engagement" aria-describedby="platform-summary"></canvas>
                         </div>
                     </div>
                 </div>
@@ -620,68 +620,68 @@
                         <div class="recent-post-ctn">
                             <div class="recent-post-title">
                                 <h2>Platform Performance</h2>
-                                <p>Breakdown of followers and engagement by platform</p>
+                                <p>Choose a platform to focus the chart. Choose it again to compare all four.</p>
                             </div>
                         </div>
                         <div class="recent-post-items">
-                            <div class="platform-item d-flex align-items-center mb-3 p-3 border rounded">
+                            <div class="platform-item position-relative d-flex align-items-center mb-3 p-3 border rounded">
                                 <div class="platform-icon me-3" style="width: 40px; height: 40px; background: linear-gradient(45deg, #E4405F, #F56040); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
                                     <i class="fa-brands fa-instagram" style="color: white; font-size: 18px;"></i>
                                 </div>
                                 <div class="flex-grow-1">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span class="fw-bold">Instagram</span>
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center">
+                                        <button type="button" class="fw-bold border-0 p-0 bg-transparent text-body stretched-link" data-platform="Instagram" aria-controls="engagement-chart" aria-pressed="false">Instagram</button>
                                         <span class="text-success fw-bold">45.2K</span>
                                     </div>
-                                    <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center">
                                         <small class="text-muted">Engagement: 12.3%</small>
                                         <span class="badge" style="background-color: #00c292; color: white;">+8.2%</span>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="platform-item d-flex align-items-center mb-3 p-3 border rounded">
+                            <div class="platform-item position-relative d-flex align-items-center mb-3 p-3 border rounded">
                                 <div class="platform-icon me-3" style="width: 40px; height: 40px; background: linear-gradient(45deg, #1DA1F2, #0084B4); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
                                     <i class="fa-brands fa-twitter" style="color: white; font-size: 18px;"></i>
                                 </div>
                                 <div class="flex-grow-1">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span class="fw-bold">Twitter</span>
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center">
+                                        <button type="button" class="fw-bold border-0 p-0 bg-transparent text-body stretched-link" data-platform="Twitter" aria-controls="engagement-chart" aria-pressed="false">Twitter</button>
                                         <span class="text-success fw-bold">38.7K</span>
                                     </div>
-                                    <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center">
                                         <small class="text-muted">Engagement: 6.8%</small>
                                         <span class="badge" style="background-color: #00c292; color: white;">+5.1%</span>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="platform-item d-flex align-items-center mb-3 p-3 border rounded">
+                            <div class="platform-item position-relative d-flex align-items-center mb-3 p-3 border rounded">
                                 <div class="platform-icon me-3" style="width: 40px; height: 40px; background: linear-gradient(45deg, #ff0050, #25f4ee); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
                                     <i class="fa-brands fa-tiktok" style="color: white; font-size: 18px;"></i>
                                 </div>
                                 <div class="flex-grow-1">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span class="fw-bold">TikTok</span>
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center">
+                                        <button type="button" class="fw-bold border-0 p-0 bg-transparent text-body stretched-link" data-platform="TikTok" aria-controls="engagement-chart" aria-pressed="false">TikTok</button>
                                         <span class="text-success fw-bold">28.9K</span>
                                     </div>
-                                    <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center">
                                         <small class="text-muted">Engagement: 15.7%</small>
                                         <span class="badge" style="background-color: #00c292; color: white;">+12.4%</span>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="platform-item d-flex align-items-center p-3 border rounded">
+                            <div class="platform-item position-relative d-flex align-items-center p-3 border rounded">
                                 <div class="platform-icon me-3" style="width: 40px; height: 40px; background: linear-gradient(45deg, #FF0000, #CC0000); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
                                     <i class="fa-brands fa-youtube" style="color: white; font-size: 18px;"></i>
                                 </div>
                                 <div class="flex-grow-1">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span class="fw-bold">YouTube</span>
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center">
+                                        <button type="button" class="fw-bold border-0 p-0 bg-transparent text-body stretched-link" data-platform="YouTube" aria-controls="engagement-chart" aria-pressed="false">YouTube</button>
                                         <span class="text-success fw-bold">14.7K</span>
                                     </div>
-                                    <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center">
                                         <small class="text-muted">Engagement: 9.2%</small>
                                         <span class="badge" style="background-color: #ffc107; color: white;">+2.1%</span>
                                     </div>
